@@ -9,6 +9,17 @@ SpectraQ is an Android app for car workshops. It connects to a car through an OB
 - Records a session per car and builds a report at sign-off.
 - Works offline. A server for uploads is optional (see below).
 
+## Screenshots
+
+Demo mode (no car or adapter needed: tap "Use Virtual Demo"). All data is simulated.
+
+<p>
+<img src="docs/screenshots/1-gauges.png" width="24%" alt="Live gauges">
+<img src="docs/screenshots/live-graph.gif" width="24%" alt="Live graph during a simulated city drive">
+<img src="docs/screenshots/3-fault-code.png" width="24%" alt="Fault code with health status">
+<img src="docs/screenshots/5-likely-causes.png" width="24%" alt="Likely causes and what to check">
+</p>
+
 ## Build
 
 Requirements: JDK 17 and the Android SDK (compile SDK 36, runs on Android 9 / API 28 and newer).

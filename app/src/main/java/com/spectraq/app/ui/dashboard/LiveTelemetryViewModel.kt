@@ -821,16 +821,17 @@ class LiveTelemetryViewModel @JvmOverloads constructor(
 
                 // Realistic driving fluctuations in demo mode
                 if (_uiState.value.isDemoMode && _uiState.value.isDriveActive) {
-                    val osc = Math.sin(step * 0.15)
-                    fakeAdapter.dynamicRpm = 1800.0 + (osc * 700.0)
-                    fakeAdapter.dynamicSpeed = 45.0 + (osc * 15.0)
-                    fakeAdapter.dynamicThrottle = 22.0 + (osc * 12.0)
-                    fakeAdapter.dynamicLoad = 35.0 + (osc * 10.0)
-                    fakeAdapter.dynamicCoolant = 96.0 + (osc * 1.5)
-                    fakeAdapter.dynamicMap = 52.0 + (osc * 14.0)
-                    fakeAdapter.dynamicMaf = 15.5 + (osc * 5.0)
-                    fakeAdapter.dynamicTiming = 14.0 + (osc * 3.0)
-                    fakeAdapter.dynamicVoltage = 14.1 + (Math.sin(step * 0.05) * 0.2)
+                    // A simulated city drive (idle, gear changes, cruise, braking), not a sine wave.
+                    val s = com.spectraq.app.obd.fake.DemoDrive.sample(step)
+                    fakeAdapter.dynamicRpm = s.rpm
+                    fakeAdapter.dynamicSpeed = s.speedKmh
+                    fakeAdapter.dynamicThrottle = s.throttlePct
+                    fakeAdapter.dynamicLoad = s.loadPct
+                    fakeAdapter.dynamicCoolant = s.coolantC
+                    fakeAdapter.dynamicMap = s.mapKpa
+                    fakeAdapter.dynamicMaf = s.mafGs
+                    fakeAdapter.dynamicTiming = s.timingDeg
+                    fakeAdapter.dynamicVoltage = s.voltage
                     fakeAdapter.dynamicRunTime += 0.2
                 }
 

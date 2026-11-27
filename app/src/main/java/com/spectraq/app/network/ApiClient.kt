@@ -33,7 +33,7 @@ object ApiClient {
     /**
      * Active 6-digit mechanic PIN used for automatic session authentication.
      */
-    var activePin: String = "222222"
+    var activePin: String = ""
 
     init {
         CookieHandler.setDefault(cookieManager)

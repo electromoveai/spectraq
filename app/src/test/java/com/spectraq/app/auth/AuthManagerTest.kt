@@ -1,5 +1,6 @@
 package com.spectraq.app.auth
 
+import com.spectraq.app.BuildConfig
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
@@ -51,11 +52,18 @@ class AuthManagerTest {
     }
 
     @Test
-    fun `quick bench pilot shortcut authenticates directly`() {
-        val result = authManager.quickBenchLogin()
+    fun `only the demo profile is hardcoded`() {
+        val profiles = AuthManager.PILOT_MECHANICS
+        assertEquals(1, profiles.size)
+        assertEquals("mech_demo", profiles.first().id)
+        assertEquals(BuildConfig.DEMO_PIN, profiles.first().pin)
+        assertEquals(profiles, authManager.getAvailableProfiles())
+    }
 
-        assertTrue(result is AuthResult.Success)
-        assertEquals("Demo mechanic", (result as AuthResult.Success).session.mechanicName)
+    @Test
+    fun `no bench login bypass without a pin`() {
+        assertTrue(authManager.authenticate("mech_demo", "123457") is AuthResult.Failure)
+        assertNull(authManager.currentSession)
     }
 
     @Test
@@ -147,7 +155,7 @@ class AuthManagerTest {
 
     @Test
     fun `logout clears active session`() {
-        authManager.quickBenchLogin()
+        authManager.authenticate("mech_demo", BuildConfig.DEMO_PIN)
         assertNotNull(authManager.currentSession)
 
         authManager.logout()

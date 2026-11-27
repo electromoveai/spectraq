@@ -354,40 +354,6 @@ fun LoginScreen(
 
         Spacer(modifier = Modifier.height(12.dp))
 
-        // --- 4. Bench Testing & Demo Bypass Shortcut ---
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .clip(RoundedCornerShape(12.dp))
-                .background(WhiteSurface)
-                .border(1.dp, CardBorder, RoundedCornerShape(12.dp))
-                .clickable(enabled = !state.isLocked) {
-                    viewModel.onQuickBenchLogin()
-                }
-                .padding(vertical = 12.dp, horizontal = 16.dp),
-            horizontalArrangement = Arrangement.Center,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Text(
-                text = "⚡",
-                fontSize = 14.sp
-            )
-            Spacer(modifier = Modifier.width(8.dp))
-            Column(horizontalAlignment = Alignment.Start) {
-                Text(
-                    text = "Bench demo login",
-                    color = BrandBlue,
-                    fontSize = 12.sp,
-                    fontWeight = FontWeight.Bold
-                )
-                Text(
-                    text = "For the test bench only",
-                    color = TextMuted,
-                    fontSize = 10.sp
-                )
-            }
-        }
-
         Spacer(modifier = Modifier.height(10.dp))
         val hostPort = configuredUrl.removePrefix("http://").removePrefix("https://").trimEnd('/')
         Row(

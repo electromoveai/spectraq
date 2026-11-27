@@ -104,13 +104,6 @@ class LoginViewModel(
         handleAuthResult(result)
     }
 
-    fun onQuickBenchLogin() {
-        if (_uiState.value.isLocked) return
-        ApiClient.activePin = "222222"
-        val result = authManager.quickBenchLogin()
-        handleAuthResult(result)
-    }
-
     private fun handleAuthResult(result: AuthResult) {
         when (result) {
             is AuthResult.Success -> {

@@ -75,13 +75,13 @@ class LoginViewModelTest {
     }
 
     @Test
-    fun `selecting different technician profile resets pin buffer`() {
+    fun `selecting the demo profile resets pin buffer`() {
         viewModel.onDigitClick("1")
         viewModel.onDigitClick("2")
-        viewModel.onSelectProfile("mech_vijay")
+        viewModel.onSelectProfile("mech_demo")
 
-        assertEquals("mech_vijay", viewModel.uiState.value.selectedProfileId)
-        assertEquals("Vijay", viewModel.uiState.value.selectedProfileName)
+        assertEquals("mech_demo", viewModel.uiState.value.selectedProfileId)
+        assertEquals("Demo mechanic", viewModel.uiState.value.selectedProfileName)
         assertEquals("", viewModel.uiState.value.enteredPin)
     }
 
@@ -107,12 +107,5 @@ class LoginViewModelTest {
         assertEquals("", viewModel.uiState.value.enteredPin)
         assertNotNull(viewModel.uiState.value.errorMessage)
         assertEquals(4, viewModel.uiState.value.attemptsRemaining)
-    }
-
-    @Test
-    fun `quick bench pilot login authenticates immediately`() = runTest {
-        viewModel.onQuickBenchLogin()
-
-        assertTrue(viewModel.uiState.value.isAuthenticated)
     }
 }

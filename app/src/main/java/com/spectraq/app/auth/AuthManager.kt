@@ -24,24 +24,6 @@ class AuthManager(
                 name = "Demo mechanic",
                 role = "mechanic",
                 pin = BuildConfig.DEMO_PIN
-            ),
-            MechanicProfile(
-                id = "mech_vijay",
-                name = "Vijay",
-                role = "mechanic",
-                pin = "654321"
-            ),
-            MechanicProfile(
-                id = "owner_admin",
-                name = "Shop Admin",
-                role = "owner",
-                pin = "999888"
-            ),
-            MechanicProfile(
-                id = "user-alpha-001",
-                name = "Alpha Mechanic",
-                role = "mechanic",
-                pin = "222222"
             )
         )
     }
@@ -137,15 +119,6 @@ class AuthManager(
         } else {
             handleFailedAttempt(currentTimeMs)
         }
-    }
-
-    /**
-     * One-tap shortcut for bench testing (PDF BC-001 bench car verification)
-     * and demo mode simulation without manual keypad typing.
-     */
-    fun quickBenchLogin(): AuthResult {
-        val demoMechanic = PILOT_MECHANICS.first()
-        return handleSuccessfulLogin(demoMechanic)
     }
 
     /**

@@ -53,7 +53,7 @@ object BluetoothMajorDeviceClass {
     const val UNCATEGORIZED = 7936
 
     // COMPUTER and PERIPHERAL are not here: ESP32-based sticks and many ELM327 clones
-    // report those classes (the bench stick "OBDII Bench" reports COMPUTER, 0x02C110).
+    // report those classes (a bench ESP32 stick reports COMPUTER, 0x02C110).
     val EXCLUDED_FROM_OBD = setOf(
         AUDIO_VIDEO,
         PHONE,

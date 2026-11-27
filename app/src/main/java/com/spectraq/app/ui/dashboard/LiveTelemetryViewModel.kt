@@ -1430,7 +1430,7 @@ class LiveTelemetryViewModel @JvmOverloads constructor(
                         id = "CAUSE-1",
                         title = "Thermostat stuck closed",
                         description = "Coolant does not circulate through the radiator, causing overheating.",
-                        source = "factory-knowledge",
+                        source = "knowledge",
                         evidenceUsed = listOf(
                             "Coolant temperature above normal range in demo",
                             "P0217 stored in demo fault list"
@@ -1442,7 +1442,7 @@ class LiveTelemetryViewModel @JvmOverloads constructor(
                     com.spectraq.app.network.DiagnosticCause(
                         id = "CAUSE-2",
                         title = "Coolant level low / leak",
-                        source = "factory-knowledge",
+                        source = "knowledge",
                         evidenceUsed = listOf(
                             "Demo coolant reading elevated"
                         ),
@@ -1453,7 +1453,7 @@ class LiveTelemetryViewModel @JvmOverloads constructor(
                     com.spectraq.app.network.DiagnosticCause(
                         id = "CAUSE-3",
                         title = "Cooling fan malfunction",
-                        source = "factory-knowledge",
+                        source = "knowledge",
                         evidenceUsed = listOf(
                             "Demo fault P0217 present"
                         ),

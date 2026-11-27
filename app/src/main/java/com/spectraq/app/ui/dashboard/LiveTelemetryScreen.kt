@@ -1213,11 +1213,7 @@ fun DiagnosticReportCard(
                 border = CardDefaults.outlinedCardBorder()
             ) {
                 Column(modifier = Modifier.padding(14.dp)) {
-                    val summaryLabel = if (report.summary.source.equals("gemma", ignoreCase = true)) {
-                        "Summary (Gemma)"
-                    } else {
-                        "Summary"
-                    }
+                    val summaryLabel = "Summary"
                     Text(
                         text = summaryLabel,
                         color = TextSecondary,

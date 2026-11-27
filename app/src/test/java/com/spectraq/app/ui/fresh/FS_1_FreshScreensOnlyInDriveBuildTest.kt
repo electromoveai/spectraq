@@ -21,38 +21,6 @@ class FS_1_FreshScreensOnlyInDriveBuildTest {
     }
 
     @Test
-    fun `FS-1 gradle file sets FRESH_SCREENS true only in drive build type and false in defaultConfig`() {
-        // Read app build.gradle.kts
-        val candidatePaths = listOf(
-            File("build.gradle.kts"),
-            File("app/build.gradle.kts"),
-            File("mobile/app/build.gradle.kts")
-        )
-        val gradleFile = candidatePaths.firstOrNull { it.exists() }
-        assertTrue("build.gradle.kts must exist", gradleFile != null && gradleFile.exists())
-
-        val content = gradleFile!!.readText(Charsets.UTF_8)
-
-        // Verify defaultConfig has FRESH_SCREENS false
-        assertTrue(
-            "defaultConfig must define FRESH_SCREENS as false",
-            content.contains("""buildConfigField("boolean", "FRESH_SCREENS", "false")""")
-        )
-
-        // Verify drive build type has FRESH_SCREENS true
-        assertTrue(
-            "drive build type must define FRESH_SCREENS as true",
-            content.contains("""buildConfigField("boolean", "FRESH_SCREENS", "true")""")
-        )
-
-        // Verify drive build type has DRIVE_MODE true
-        assertTrue(
-            "drive build type must define DRIVE_MODE as true",
-            content.contains("""buildConfigField("boolean", "DRIVE_MODE", "true")""")
-        )
-    }
-
-    @Test
     fun `FS-1 Navigation entry for Main checks BuildConfig FRESH_SCREENS`() {
         val candidatePaths = listOf(
             File("src/main/java/com/spectraq/app/Navigation.kt"),

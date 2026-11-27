@@ -77,9 +77,9 @@ object ObdAllowlist {
             return rawCommand.trim()
         }
 
-        // Mode 04 (Clear DTCs) is never allowed in the pilot (founder decision 2026-10-10).
+        // Mode 04 (Clear DTCs) is never allowed in this app.
         if (clean == "04" || clean.startsWith("04")) {
-            throw SecurityException("Mode 04 (Clear DTCs) is BLOCKED. The pilot app never clears codes.")
+            throw SecurityException("Mode 04 (Clear DTCs) is BLOCKED. This app never clears codes.")
         }
 
         // Standard read-only commands (Mode 01, Mode 02 freeze frame 02PP00, Mode 03, Mode 07, Mode 0A)

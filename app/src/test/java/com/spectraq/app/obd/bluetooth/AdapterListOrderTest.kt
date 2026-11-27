@@ -10,9 +10,9 @@ import org.junit.Test
 class AdapterListOrderTest {
 
     @Test
-    fun `26-device mix like field finding puts MODAXE OBDII and OBDII Bench in OBD adapters and others in Other devices`() {
+    fun `26-device mix like field finding puts MODAXE OBDII and a bench stick in OBD adapters and others in Other devices`() {
         val devices = listOf(
-            // Devices from founder's phone field finding
+            // Devices from a phone field finding
             AdapterEntry("AA:01", "XFW-BT", true, BluetoothMajorDeviceClass.AUDIO_VIDEO),
             AdapterEntry("AA:02", "Xcent", true, BluetoothMajorDeviceClass.AUDIO_VIDEO),
             AdapterEntry("AA:03", "JBL PARTYBOX 310", true, BluetoothMajorDeviceClass.AUDIO_VIDEO),

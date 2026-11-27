@@ -13,7 +13,7 @@ data class UserSession(
 )
 
 /**
- * Pre-configured technician profile for workshop pilot.
+ * Pre-configured technician profile for the workshop.
  */
 data class MechanicProfile(
     val id: String,

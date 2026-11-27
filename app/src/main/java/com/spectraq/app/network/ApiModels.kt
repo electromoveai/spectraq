@@ -58,7 +58,7 @@ data class FreezeFrameData(
 )
 
 /**
- * Diagnostic snapshot payload matching contract v0 (ELEA-910 slice 1).
+ * Diagnostic snapshot payload matching contract v0.
  */
 data class DiagnosticSnapshotPayload(
     val snapshotId: String,

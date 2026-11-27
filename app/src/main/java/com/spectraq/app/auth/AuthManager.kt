@@ -7,7 +7,7 @@ import kotlinx.coroutines.flow.asStateFlow
 
 /**
  * Manages workshop technician authentication, PIN verification, session state,
- * and the 5-failure / 15-minute brute-force lockout invariant (FEAT-BCK-02).
+ * and the 5-failure / 15-minute brute-force lockout invariant.
  */
 class AuthManager(
     private val lockoutDurationMs: Long = 15 * 60 * 1000L // 15 minutes

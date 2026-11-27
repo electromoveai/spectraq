@@ -77,10 +77,10 @@ class ObdDeviceConnection(
         return command.parse(rawResponse)
     }
 
-    /** Mode 04 is never allowed in the pilot. Kept only so old callers fail loudly. */
+    /** Mode 04 is never allowed in this app. Kept only so old callers fail loudly. */
     @Suppress("UNUSED_PARAMETER")
     suspend fun clearCodesAndVerify(context: ObdPermissionContext): ClearDtcResult =
-        throw SecurityException("Mode 04 Clear DTCs is blocked: the pilot app never clears codes.")
+        throw SecurityException("Mode 04 Clear DTCs is blocked: this app never clears codes.")
 
     suspend fun close() {
         if (transport.isConnected) {

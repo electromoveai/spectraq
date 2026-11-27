@@ -40,14 +40,6 @@ android {
             if (ciKeystore != null) signingConfig = signingConfigs.getByName("stable")
             buildConfigField("boolean", "DRIVE_MODE", "false")
         }
-        create("drive") {
-            initWith(getByName("debug"))
-            applicationIdSuffix = ".drive"
-            versionNameSuffix = "-drive"
-            buildConfigField("boolean", "DRIVE_MODE", "true")
-            buildConfigField("boolean", "FRESH_SCREENS", "true")
-            matchingFallbacks += listOf("debug")
-        }
         release {
             if (ciKeystore != null) signingConfig = signingConfigs.getByName("stable")
             isMinifyEnabled = false
@@ -74,20 +66,8 @@ android {
 
     sourceSets {
         getByName("main") {
+            // Knowledge pack folder: not part of this repo, so the folder is missing here.
             assets.srcDir("../../contracts")
-        }
-    }
-}
-
-// Drive build (founder phone) gets its own version so the phone installs it as an update
-// and the dashboard shows which build is running. Bump both for every drive delivery.
-val driveVersionCode = 4
-val driveVersionName = "1.3-drive"
-androidComponents {
-    onVariants(selector().withBuildType("drive")) { variant ->
-        variant.outputs.forEach { output ->
-            output.versionCode.set(driveVersionCode)
-            output.versionName.set(driveVersionName)
         }
     }
 }

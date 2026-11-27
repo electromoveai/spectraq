@@ -6,8 +6,8 @@ SpectraQ is an Android app for car workshops. It connects to a car through an OB
 
 - Connects to an ELM327-style OBD-II adapter over classic Bluetooth.
 - Live dashboard, all sensors, live graph, and fault codes (DTC) with health status.
-- Records a session per car and builds a report at sign-off.
-- Works offline. A server for uploads is optional (see below).
+- Records a session per car. The demo report works in demo mode. Reports from a real car need a knowledge pack that is not included in this repo.
+- Works offline. The upload server is not part of this repo; the app works without it (see below).
 
 ## Screenshots
 
@@ -19,6 +19,10 @@ Demo mode (no car or adapter needed: tap "Use Virtual Demo"). All data is simula
 <img src="docs/screenshots/3-fault-code.png" width="24%" alt="Fault code with health status">
 <img src="docs/screenshots/5-likely-causes.png" width="24%" alt="Likely causes and what to check">
 </p>
+
+## Download
+
+Get the signed APK (Android 9 and newer) from the [latest release](https://github.com/electromoveai/spectraq/releases/latest).
 
 ## Build
 

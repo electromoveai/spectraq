@@ -6,6 +6,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -180,8 +181,8 @@ fun LoginScreen(
 
             // Technician Profiles Chips
             Row(
-                horizontalArrangement = Arrangement.Center,
-                modifier = Modifier.fillMaxWidth()
+                horizontalArrangement = Arrangement.spacedBy(0.dp, Alignment.CenterHorizontally),
+                modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())
             ) {
                 state.availableProfiles.forEach { profile ->
                     val isSelected = profile.id == state.selectedProfileId
@@ -210,7 +211,9 @@ fun LoginScreen(
                             text = profile.name,
                             color = if (isSelected) Color.White else TextPrimary,
                             fontSize = 12.sp,
-                            fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium
+                            fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
+                            maxLines = 1,
+                            softWrap = false
                         )
                     }
                 }

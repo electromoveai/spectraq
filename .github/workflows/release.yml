@@ -30,9 +30,9 @@ jobs:
           test -n "$KEYSTORE_B64" || { echo "Signing key secret is missing; refusing to publish an unsigned APK."; exit 1; }
           echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/release.jks"
           export SPECTRAQ_KEYSTORE_FILE="$RUNNER_TEMP/release.jks"
-          ./gradlew --no-daemon :app:assembleDebug
+          ./gradlew --no-daemon :app:assembleRelease -PversionName="${GITHUB_REF_NAME#v}" -PversionCode=$((GITHUB_RUN_NUMBER + 100))
           rm -f "$RUNNER_TEMP/release.jks"
-          cp app/build/outputs/apk/debug/app-debug.apk "SpectraQ-${GITHUB_REF_NAME}.apk"
+          cp app/build/outputs/apk/release/app-release.apk "SpectraQ-${GITHUB_REF_NAME}.apk"
       - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}

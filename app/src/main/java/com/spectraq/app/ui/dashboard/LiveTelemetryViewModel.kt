@@ -544,7 +544,7 @@ class LiveTelemetryViewModel @JvmOverloads constructor(
                 _uiState.update {
                     it.copy(
                         isLoadingReport = false,
-                        reportError = "Knowledge base not available"
+                        reportError = "Reports need the knowledge pack, which is not in this build."
                     )
                 }
                 return@launch

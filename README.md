@@ -15,7 +15,7 @@ Demo mode (no car or adapter needed: tap "Use Virtual Demo"). All data is simula
 
 <p>
 <img src="docs/screenshots/1-gauges.png" width="24%" alt="Live gauges">
-<img src="docs/screenshots/live-graph.gif" width="24%" alt="Live graph during a simulated city drive">
+<img src="docs/screenshots/live-graph-drive.gif" width="24%" alt="Live graph during a simulated city drive">
 <img src="docs/screenshots/3-fault-code.png" width="24%" alt="Fault code with health status">
 <img src="docs/screenshots/5-likely-causes.png" width="24%" alt="Likely causes and what to check">
 </p>

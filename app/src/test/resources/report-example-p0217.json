@@ -1,0 +1,251 @@
+{
+ "result": "fault_found",
+ "header": {
+  "job_id": "job-001",
+  "vehicle": {
+   "make": "Mahindra",
+   "model": "Scorpio-N",
+   "engine": "2.2L mHawk CRDe",
+   "year": 2023
+  },
+  "complaint": "High exhaust temperature alert under highway acceleration, intermittent check engine light.",
+  "km_reading": 42000,
+  "warning_lights": [],
+  "data": {
+   "mil_on": true,
+   "stored_codes": [
+    "P0217"
+   ],
+   "pending_codes": [],
+   "permanent_codes": [
+    "P0217"
+   ],
+   "fuel_system_status": "closed_loop",
+   "freeze_frame": {
+    "dtc": "P0217",
+    "values": {
+     "obd2.engine_load": 35.3,
+     "obd2.coolant_temp": 112,
+     "obd2.short_term_fuel_trim": 1.6,
+     "obd2.long_term_fuel_trim": 3.1,
+     "obd2.rpm": 850,
+     "obd2.speed": 0
+    }
+   },
+   "scanned_at": "2026-10-13T03:04:41.517000+00:00",
+   "data_age_minutes": 32.8
+  },
+  "live_values": [
+   {
+    "signal_id": "obd2.ambient_air_temp",
+    "min": 28.0,
+    "max": 28.0
+   },
+   {
+    "signal_id": "obd2.battery_voltage",
+    "min": 14.109,
+    "max": 14.292
+   },
+   {
+    "signal_id": "obd2.coolant_temp",
+    "min": 83.0,
+    "max": 115.0
+   },
+   {
+    "signal_id": "obd2.engine_load",
+    "min": 24.705882352941178,
+    "max": 44.705882352941174
+   },
+   {
+    "signal_id": "obd2.fuel_level",
+    "min": 64.70588235294117,
+    "max": 64.70588235294117
+   },
+   {
+    "signal_id": "obd2.intake_air_temp",
+    "min": 33.0,
+    "max": 33.0
+   },
+   {
+    "signal_id": "obd2.intake_pressure",
+    "min": 38.0,
+    "max": 65.0
+   },
+   {
+    "signal_id": "obd2.long_term_fuel_trim",
+    "min": 1.5625,
+    "max": 1.5625
+   },
+   {
+    "signal_id": "obd2.maf",
+    "min": 10.5,
+    "max": 20.48
+   },
+   {
+    "signal_id": "obd2.rpm",
+    "min": 800.0,
+    "max": 2498.0
+   },
+   {
+    "signal_id": "obd2.short_term_fuel_trim",
+    "min": 0.78125,
+    "max": 0.78125
+   },
+   {
+    "signal_id": "obd2.speed",
+    "min": 0.0,
+    "max": 59.0
+   },
+   {
+    "signal_id": "obd2.throttle_pos",
+    "min": 9.803921568627452,
+    "max": 33.72549019607843
+   },
+   {
+    "signal_id": "obd2.timing_advance",
+    "min": 11.0,
+    "max": 16.5
+   }
+  ]
+ },
+ "findings": [
+  {
+   "code": "P0217",
+   "title": "Engine Coolant Over Temperature Condition",
+   "code_state": [
+    "stored",
+    "permanent"
+   ],
+   "severity": "stop_now",
+   "safety": [
+    "Do not open the radiator cap or expansion tank while the engine is hot",
+    "Allow hot engine components and cooling fluid to cool before touching"
+   ],
+   "causes": [
+    {
+     "id": "cause_thermostat_stuck_closed",
+     "title": "Thermostat stuck closed",
+     "description": "Thermostat failed to open and blocked coolant from flowing through the radiator.",
+     "source": "knowledge/reviewed/obdex_car_v0.json \u00a7P0217",
+     "evidence_used": [
+      "freeze frame: coolant 112 \u00b0C, 850 rpm, 0 km/h"
+     ],
+     "evidence_missing": [
+      "coolant level (look)",
+      "radiator fan running at hot idle (look)"
+     ]
+    },
+    {
+     "id": "cause_low_coolant",
+     "title": "Low coolant level from leak",
+     "description": "Loss of coolant from a leak prevented normal heat transfer.",
+     "source": "knowledge/reviewed/obdex_car_v0.json \u00a7P0217",
+     "evidence_used": [
+      "freeze frame: coolant 112 \u00b0C, 850 rpm, 0 km/h"
+     ],
+     "evidence_missing": [
+      "coolant level (look)",
+      "radiator fan running at hot idle (look)"
+     ]
+    },
+    {
+     "id": "cause_water_pump_failed",
+     "title": "Water pump failed",
+     "description": "Water pump failure stopped circulation of cooling fluid.",
+     "source": "knowledge/reviewed/obdex_car_v0.json \u00a7P0217",
+     "evidence_used": [
+      "freeze frame: coolant 112 \u00b0C, 850 rpm, 0 km/h"
+     ],
+     "evidence_missing": [
+      "coolant level (look)",
+      "radiator fan running at hot idle (look)"
+     ]
+    }
+   ],
+   "sop": {
+    "id": "sop_car_overheat",
+    "title": "Engine Coolant Over Temperature Diagnostic Procedure",
+    "status": "draft",
+    "steps": [
+     {
+      "id": "step_check_thermostat",
+      "check": "Is the thermostat stuck closed?",
+      "how": "Run the engine at idle and carefully feel the upper and lower radiator hoses to see if the upper one heats up first, keeping hands away from the fan and belts. Stop and switch the engine off if the temperature gauge keeps rising.",
+      "if_yes": "cause_thermostat_stuck_closed",
+      "if_no": "step_check_low_coolant",
+      "source": "knowledge/reviewed/obdex_car_v0.json \u00a7P0217"
+     },
+     {
+      "id": "step_check_low_coolant",
+      "check": "Is there low coolant level from a leak?",
+      "how": "Inspect the see-through expansion tank and radiator seams for fluid loss or low level.",
+      "if_yes": "cause_low_coolant",
+      "if_no": "step_check_water_pump",
+      "source": "knowledge/reviewed/obdex_car_v0.json \u00a7P0217"
+     },
+     {
+      "id": "step_check_water_pump",
+      "check": "Has the water pump failed?",
+      "how": "Inspect the water pump pulley and weep hole for leakage or loose movement.",
+      "if_yes": "cause_water_pump_failed",
+      "if_no": "cause_not_found",
+      "source": "knowledge/reviewed/obdex_car_v0.json \u00a7P0217"
+     }
+    ]
+   },
+   "parts": [
+    {
+     "name": "Thermostat",
+     "part_name": "Thermostat",
+     "qty": 1,
+     "price_inr_min": null,
+     "price_inr_max": null,
+     "price_source": "not yet sourced",
+     "sample": true,
+     "labour_hours": null
+    },
+    {
+     "name": "Coolant",
+     "part_name": "Coolant",
+     "qty": 1,
+     "price_inr_min": null,
+     "price_inr_max": null,
+     "price_source": "not yet sourced",
+     "sample": true,
+     "labour_hours": null
+    },
+    {
+     "name": "Water pump",
+     "part_name": "Water pump",
+     "qty": 1,
+     "price_inr_min": null,
+     "price_inr_max": null,
+     "price_source": "not yet sourced",
+     "sample": true,
+     "labour_hours": null
+    }
+   ],
+   "rcca": {
+    "root_cause_id": null,
+    "corrective_action": null,
+    "parts_used": [],
+    "verification": "Code must not come back after a test drive; a permanent code clears by itself after drive cycles",
+    "clear_codes_note": "Clearing codes is not done in the app"
+   },
+   "note": null
+  }
+ ],
+ "all_clear": null,
+ "manual_check": null,
+ "draft_banner": "Draft \u2014 not yet checked by a master mechanic",
+ "timing": {
+  "scan_started_at": "2026-10-12T21:44:39.997000+00:00",
+  "report_shown_at": "2026-10-13T03:37:28.809432+00:00",
+  "cause_confirmed_at": null,
+  "work_done_at": null
+ },
+ "summary": {
+  "text": "The vehicle is experiencing high exhaust temperatures and an intermittent check engine light with a permanent P0217 code for an engine coolant over-temperature condition. Freeze frame data confirms high coolant temperatures of 112\u00b0C while the vehicle was at idle. Please inspect the thermostat for being stuck closed, check for coolant leaks or low levels, and verify the water pump for failure.",
+  "source": "gemma"
+ }
+}

@@ -5,11 +5,23 @@ import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
+import org.junit.Assume.assumeTrue
+import org.junit.Before
 import org.junit.Test
 import java.io.File
 import java.security.MessageDigest
 
 class ReportCoreContractTest {
+
+    // The shared report contract (contracts/) lives in the full SpectraQ repository, next to the server.
+    // This public app-only copy does not ship it, so these two tests are skipped here, with this reason.
+    @Before
+    fun needsContracts() {
+        assumeTrue(
+            "contracts/ folder not in this checkout: shared report contract tests skipped",
+            File("../../contracts/MANIFEST.sha256").exists()
+        )
+    }
 
     @Test
     fun testManifestSha256Matches() {
